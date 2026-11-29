@@ -26,6 +26,7 @@ from src.models import (
     apply_linear_probing,
     apply_full_finetuning,
     apply_partial_finetuning,
+    apply_lora, 
     count_parameters
 )
 
@@ -86,6 +87,16 @@ def main(args):
             disable_frozen_dropout=strategy_config["disable_frozen_dropout"]
         )
 
+    elif args.strategy == "lora":
+        model = apply_lora(
+            model,
+            rank=strategy_config["rank"],
+            alpha=strategy_config["alpha"],
+            dropout=strategy_config["dropout"],
+            target_modules=strategy_config["target_modules"]
+        )
+        model.print_trainable_parameters()
+        
     else:
         raise NotImplementedError(
             f"Strategy not implemented: {args.strategy}"

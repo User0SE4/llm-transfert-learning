@@ -1,6 +1,7 @@
 """Model initialization and adaptation strategies."""
 
 from transformers import AutoModelForSequenceClassification
+from peft import LoraConfig, TaskType, get_peft_model
 import torch.nn as nn
 
 def build_model(model_name, num_labels=2):
@@ -114,5 +115,32 @@ def apply_partial_finetuning(
             layer,
             disable_dropout=disable_frozen_dropout
         )
+
+    return model
+
+def apply_lora(
+    model,
+    rank=8,
+    alpha=16,
+    dropout=0.05,
+    target_modules=None
+):
+    """Apply Low-Rank Adaptation to the pretrained model."""
+
+    if target_modules is None:
+        target_modules = ["query", "value"]
+
+    lora_config = LoraConfig(
+        task_type=TaskType.SEQ_CLS,
+        r=rank,
+        lora_alpha=alpha,
+        lora_dropout=dropout,
+        target_modules=target_modules,
+        bias="none",
+        modules_to_save=["classifier"],
+        inference_mode=False
+    )
+
+    model = get_peft_model(model, lora_config)
 
     return model
