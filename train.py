@@ -24,6 +24,7 @@ from src.data import prepare_dataset
 from src.models import (
     build_model,
     apply_linear_probing,
+    apply_full_finetuning,
     count_parameters
 )
 
@@ -73,6 +74,9 @@ def main(args):
 
     if args.strategy == "linear_probe":
         model = apply_linear_probing(model)
+
+    elif args.strategy == "full_finetuning":
+        model = apply_full_finetuning(model)
 
     else:
         raise NotImplementedError(

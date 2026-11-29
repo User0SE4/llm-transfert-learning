@@ -56,3 +56,12 @@ def count_parameters(model):
         "frozen_parameters": total - trainable,
         "trainable_percentage": 100 * trainable / total
     }
+
+
+def apply_full_finetuning(model):
+    """Enable training of all model parameters."""
+
+    for param in model.parameters():
+        param.requires_grad = True
+
+    return model
