@@ -1,0 +1,35 @@
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# Secrets
+.env
+.env.*
+
+# Datasets and caches
+data/
+.cache/
+hf_cache/
+
+# Model checkpoints
+checkpoints/
+outputs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Training logs
+wandb/
+runs/

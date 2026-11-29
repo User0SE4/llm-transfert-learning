@@ -1,0 +1,14 @@
+
+transformers
+datasets
+accelerate
+peft
+scikit-learn
+numpy
+pandas
+matplotlib
+seaborn
+tqdm
+pyyaml
+jupyter
+ipykernel
