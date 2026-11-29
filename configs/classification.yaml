@@ -1,0 +1,37 @@
+seed: 42
+
+dataset:
+  name: cornell-movie-review-data/rotten_tomatoes
+  max_length: 128
+  num_labels: 2
+
+model:
+  name: cardiffnlp/twitter-roberta-base-sentiment-latest
+
+training:
+  num_epochs: 3
+  train_batch_size: 16
+  eval_batch_size: 32
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  fp16: true
+
+strategies:
+  linear_probe:
+    learning_rate: 0.001
+
+  full_finetuning:
+    learning_rate: 0.00002
+
+  partial_finetuning:
+    learning_rate: 0.00002
+    num_frozen_layers: 8
+
+  lora:
+    learning_rate: 0.0002
+    rank: 8
+    alpha: 16
+    dropout: 0.05
+    target_modules:
+      - query
+      - value
