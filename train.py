@@ -25,6 +25,7 @@ from src.models import (
     build_model,
     apply_linear_probing,
     apply_full_finetuning,
+    apply_partial_finetuning,
     count_parameters
 )
 
@@ -77,6 +78,13 @@ def main(args):
 
     elif args.strategy == "full_finetuning":
         model = apply_full_finetuning(model)
+
+    elif args.strategy == "partial_finetuning":
+        model = apply_partial_finetuning(
+            model,
+            num_frozen_layers=strategy_config["num_frozen_layers"],
+            disable_frozen_dropout=strategy_config["disable_frozen_dropout"]
+        )
 
     else:
         raise NotImplementedError(

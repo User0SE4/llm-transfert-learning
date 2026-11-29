@@ -26,6 +26,7 @@ strategies:
   partial_finetuning:
     learning_rate: 0.00002
     num_frozen_layers: 8
+    disable_frozen_dropout: true
 
   lora:
     learning_rate: 0.0002

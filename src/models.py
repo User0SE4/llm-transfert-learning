@@ -65,3 +65,54 @@ def apply_full_finetuning(model):
         param.requires_grad = True
 
     return model
+
+
+def freeze_module(module, disable_dropout=True):
+    """Freeze a module and optionally enforce evaluation mode."""
+
+    for param in module.parameters():
+        param.requires_grad = False
+
+    if disable_dropout:
+        module.eval()
+
+        def enforce_eval_mode(module, inputs):
+            module.eval()
+
+        module.register_forward_pre_hook(enforce_eval_mode)
+
+    return module
+
+def apply_partial_finetuning(
+    model,
+    num_frozen_layers=8,
+    disable_frozen_dropout=True
+):
+    """Freeze embeddings and lower Transformer layers."""
+
+    # Enable training of all parameters initially
+    for param in model.parameters():
+        param.requires_grad = True
+
+    encoder = model.base_model
+    layers = encoder.encoder.layer
+
+    if not 0 <= num_frozen_layers <= len(layers):
+        raise ValueError(
+            f"num_frozen_layers must be between 0 and {len(layers)}"
+        )
+
+    # Freeze the embedding module
+    freeze_module(
+        encoder.embeddings,
+        disable_dropout=disable_frozen_dropout
+    )
+
+    # Freeze the lower Transformer layers
+    for layer in layers[:num_frozen_layers]:
+        freeze_module(
+            layer,
+            disable_dropout=disable_frozen_dropout
+        )
+
+    return model
