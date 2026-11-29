@@ -1,5 +1,5 @@
 """Training pipeline for sentiment classification."""
-
+import math
 import argparse
 from pathlib import Path
 from time import perf_counter
@@ -90,6 +90,23 @@ def main(args):
     # 4. Configure training
     # --------------------------------------------------
 
+    # Compute the number of training and warmup steps
+    steps_per_epoch = math.ceil(
+        len(dataset["train"])
+        / training_config["train_batch_size"]
+    )
+
+    total_steps = (
+        steps_per_epoch * training_config["num_epochs"]
+    )
+
+    warmup_steps = math.ceil(
+        total_steps * training_config["warmup_ratio"]
+    )
+
+    print(f"Total training steps: {total_steps}")
+    print(f"Warmup steps: {warmup_steps}")
+
     training_args = TrainingArguments(
         output_dir=str(checkpoint_dir),
 
@@ -106,7 +123,7 @@ def main(args):
         learning_rate=strategy_config["learning_rate"],
         weight_decay=training_config["weight_decay"],
 
-        warmup_ratio=training_config["warmup_ratio"],
+        warmup_steps=warmup_steps,
         lr_scheduler_type="linear",
         optim="adamw_torch",
 
